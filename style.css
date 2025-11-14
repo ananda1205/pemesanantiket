@@ -1,0 +1,314 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  
+  background: 
+    linear-gradient(rgba(242, 92, 67, 0.8), rgba(242, 92, 67, 0.8)), /* warna overlay transparan */
+    url('img/konser.jpeg'); 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #111;
+  overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #cf3a20;
+  position: relative;
+  z-index: 10;
+}
+
+
+
+.logo a {
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: #000;
+  text-decoration: none ;  
+}
+
+
+.logo a:hover {
+  color: #522302;  /* atau warna lain */
+  cursor: pointer;
+}
+
+/* NAVIGATION WRAPPER */
+.nav-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-right: 20rem;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: rgb(250, 234, 141);
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  opacity: 0.8;
+}
+
+/* DROPDOWN */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #f25c43;
+  border-radius: 0 0 8px 8px;
+  list-style: none;
+  padding: 0.5rem 0;
+  min-width: 180px;
+  z-index: 100;
+}
+
+.dropdown-content li a {
+  display: block;
+  padding: 0.6rem 1rem;
+  color: #fff;
+  text-decoration: none;
+}
+
+.dropdown-content li a:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* Munculkan dropdown saat hover */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.search-form {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  outline: none;
+  backdrop-filter: blur(10px);
+}
+
+.search-input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.search-button {
+  padding: 0.5rem 1.5rem;
+  border: none;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.3);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.search-button:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: translateY(-2px);
+}
+/* HAMBURGER MENU */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: #000;
+  border-radius: 3px;
+  transition: 0.3s;
+}
+
+/* Efek animasi hamburger ketika aktif */
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translateY(8px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translateY(-8px);
+}
+
+
+
+
+.hero{
+  width: 90%;
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 12px;
+    text-align: center;
+      min-height: 100vh;
+
+
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.hero h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: rgb(250, 234, 141);
+}
+
+.hero p {
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+.shop-btn {
+  padding: 0.8rem 1.5rem;
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.shop-btn:hover {
+  background: #222;
+}
+
+/* VINYL IMAGE */
+.vinyl {
+  position: fixed; /* ubah dari absolute ke fixed */
+  bottom: -400px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  max-width: 740px;
+  opacity: 0.9;
+  animation: spin 10s linear infinite;
+  transition: transform 0.3s ease;
+  z-index: 0;
+}
+
+
+.vinyl:hover {
+  animation-play-state: paused;
+  transform: translateX(-50%) scale(1.05);
+}
+
+
+/* ANIMATION */
+@keyframes spin {
+  from {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .vinyl {
+    position: fixed;
+    bottom: 0; /* ini bikin setengah bagian vinyl “tersembunyi” di bawah layar */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%; /* lebar menyesuaikan layar HP */
+    max-width: 350px;
+    opacity: 0.9;
+    animation: spin 10s linear infinite;
+    z-index: 0;
+  }
+
+  
+
+  
+}
+
+@media (max-width: 1024px) {
+  .vinyl {
+    bottom: -250px; /* naik sedikit di iPad */
+    width: 70%;
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    flex-direction: row;
+    background: #f25c43;
+    text-align: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    display: none;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .nav-wrapper.active .nav-links {
+    display: flex;
+  }
+
+  .dropdown-content {
+    position: static;
+    background: none;
+    padding: 0;
+  }
+
+  .dropdown-content li a {
+    color: #fff;
+    padding: 0.5rem 0;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+}

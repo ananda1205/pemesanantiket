@@ -1,0 +1,56 @@
+<?php
+
+// Memasukkan file class-master.php untuk mengakses class MasterData
+include '../config/class-master.php';
+// Membuat objek dari class MasterData
+$master = new MasterData();
+// Mengecek aksi yang dilakukan berdasarkan parameter GET 'aksi'
+if($_GET['aksi'] == 'inputpelanggan'){
+    // Mengambil data prodi dari form input menggunakan metode POST dan menyimpannya dalam array
+    $dataPelanggan = [
+        'id_pelanggan' => $_POST['id_pelanggan'],
+        'nm_pelanggan' => $_POST['nm_pelanggan'],
+        'telp' => $_POST['telp'],
+        'email' => $_POST['email']
+    ];
+    // Memanggil method inputProdi untuk memasukkan data prodi dengan parameter array $dataProdi
+    $input = $master->inputPelanggan($dataPelanggan);
+    if($input){
+        // Jika berhasil, redirect ke halaman master-pelanggan-list.php dengan status inputsuccess
+        header("Location: ../master-pelanggan-list.php?status=inputsuccess");
+    } else {
+        // Jika gagal, redirect ke halaman master-pelanggan-input.php dengan status failed
+        header("Location: ../master-pelanggan-input.php?status=failed");
+    }
+} elseif($_GET['aksi'] == 'updatepelanggan'){
+    // Mengambil data prodi dari form edit menggunakan metode POST dan menyimpannya dalam array
+     $dataPelanggan = [
+        'id_pelanggan' => $_POST['id_pelanggan'],
+        'nm_pelanggan' => $_POST['nm_pelanggan'],
+        'telp' => $_POST['telp'],
+        'email' => $_POST['email']
+    ];
+    // Memanggil method updatePelanggan untuk mengupdate data prodi dengan parameter array $dataProdi
+    $update = $master->updatePelanggan($dataPelanggan);
+    if($update){
+        // Jika berhasil, redirect ke halaman master-pelanggan-list.php dengan status editsuccess
+        header("Location: ../master-pelanggan-list.php?status=editsuccess");
+    } else {
+        // Jika gagal, redirect ke halaman master-pelanggan-edit.php dengan status failed dan membawa id prodi
+        header("Location: ../master-pelanggan-edit.php?id=".$dataPelanggan['id_pelanggan']."&status=failed");
+    }
+} elseif($_GET['aksi'] == 'deletepelanggan'){
+    // Mengambil id prodi dari parameter GET
+    $id = $_GET['id'];
+    // Memanggil method deleteProdi untuk menghapus data prodi berdasarkan id
+    $delete = $master->deletePelanggan($id);
+    if($delete){
+        // Jika berhasil, redirect ke halaman master-pelanggan-list.php dengan status deletesuccess
+        header("Location: ../master-pelanggan-list.php?status=deletesuccess");
+    } else {
+        // Jika gagal, redirect ke halaman master-pelanggan-list.php dengan status deletefailed
+        header("Location: ../master-pelanggan-list.php?status=deletefailed");
+    }
+}
+
+?>
